@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyrd | Design System</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+* { box-sizing:border-box; }
+
+body { margin:0; }
+
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:230px;
+  flex-shrink:0;
+  background:#15161b;
+  border-right:1px solid var(--border);
+  padding:25px 16px;
+}
+
+.brand {
+  font-size:24px;
+  font-weight:800;
+  margin:0 10px 35px;
+}
+
+.brand span { color:var(--primary); }
+
+.nav-link {
+  display:block;
+  padding:12px;
+  margin-bottom:5px;
+  border-radius:9px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background:var(--primary-soft);
+  color:var(--primary);
+}
+
+.content {
+  flex:1;
+  min-width:0;
+  padding:30px;
+}
+
+.header {
+  margin-bottom:30px;
+}
+
+.header p {
+  margin-top:7px;
+  font-size:14px;
+}
+
+.section {
+  margin-bottom:35px;
+}
+
+.section h2 {
+  font-size:18px;
+  margin-bottom:7px;
+}
+
+.description {
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.demo-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+}
+
+.palette {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.color-box {
+  height:65px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  margin-bottom:9px;
+}
+
+.color-name {
+  font-size:12px;
+  font-weight:600;
+}
+
+.color-code {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.component-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.component {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:13px;
+  min-width:0;
+}
+
+.component h3 {
+  margin-bottom:15px;
+  font-size:14px;
+}
+
+.demo-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.demo-tabs {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.demo-tab {
+  background:var(--surface-2);
+  color:var(--muted);
+  padding:9px 13px;
+  border-radius:8px;
+}
+
+.demo-tab.active {
+  background:var(--primary-soft);
+  color:var(--primary);
+}
+
+.demo-alert {
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.alert-success {
+  background:var(--green-soft);
+  color:var(--green);
+}
+
+.alert-warning {
+  background:var(--orange-soft);
+  color:var(--orange);
+}
+
+.alert-error {
+  background:var(--red-soft);
+  color:var(--red);
+}
+
+.demo-table-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+.demo-table-row:last-child {
+  border:0;
+}
+
+.empty-state {
+  text-align:center;
+  padding:20px 10px;
+}
+
+.empty-icon {
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.empty-state p {
+  font-size:12px;
+  margin:8px 0 15px;
+}
+
+.type-sample {
+  margin-bottom:14px;
+}
+
+.type-sample p {
+  font-size:11px;
+}
+
+.spacing-item {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:13px 0;
+  font-size:12px;
+}
+
+.spacing-bar {
+  height:13px;
+  background:var(--primary);
+  border-radius:4px;
+}
+
+@media(max-width:650px) {
+  .sidebar { display:none; }
+
+  .content { padding:18px 14px; }
+
+  .palette {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .component-grid {
+    grid-template-columns:1fr;
+  }
+
+  .header h1 { font-size:24px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">wyrd<span>.</span></div>
+
+  <a href="index.html" class="nav-link">⌂ Home</a>
+  <a href="index.html#projects" class="nav-link">▦ Projects</a>
+  <a href="client.html" class="nav-link">♧ Clients</a>
+  <a href="index.html#finance" class="nav-link">₹ Finance</a>
+  <a href="index.html#hiring" class="nav-link">♙ Hiring</a>
+  <a href="index.html#sales" class="nav-link">↗ Sales</a>
+
+  <div style="margin-top:25px">
+    <a href="design-system.html" class="nav-link active">
+      ◈ Design System
+    </a>
+  </div>
+</aside>
+
+<main class="content">
+
+<header class="header">
+  <a href="index.html" style="color:var(--primary);font-size:13px">
+    ← Back to Workspace
+  </a>
+
+  <div style="margin-top:20px">
+    <span class="status status-purple">DESIGN LIBRARY</span>
+    <h1 style="margin-top:12px">Design System</h1>
+    <p>One consistent language for the entire Wyrd Workspace.</p>
+  </div>
+</header>
+
+<!-- COLORS -->
+
+<section class="section">
+  <h2>01. Colour Palette</h2>
+  <p class="description">Our core colours and semantic colours.</p>
+
+  <div class="demo-box">
+    <div class="palette">
+
+      <div>
+        <div class="color-box" style="background:#101114"></div>
+        <div class="color-name">Background</div>
+        <div class="color-code">#101114</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#191a20"></div>
+        <div class="color-name">Surface</div>
+        <div class="color-code">#191A20</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#9b8cff"></div>
+        <div class="color-name">Primary</div>
+        <div class="color-code">#9B8CFF</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#40c99a"></div>
+        <div class="color-name">Success</div>
+        <div class="color-code">#40C99A</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#f2ad61"></div>
+        <div class="color-name">Warning</div>
+        <div class="color-code">#F2AD61</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#ef7777"></div>
+        <div class="color-name">Danger</div>
+        <div class="color-code">#EF7777</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#30313a"></div>
+        <div class="color-name">Border</div>
+        <div class="color-code">#30313A</div>
+      </div>
+
+      <div>
+        <div class="color-box" style="background:#9698a5"></div>
+        <div class="color-name">Muted</div>
+        <div class="color-code">#9698A5</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+
+<section class="section">
+  <h2>02. Typography</h2>
+  <p class="description">Consistent text hierarchy across all screens.</p>
+
+  <div class="demo-box">
+    <div class="type-sample">
+      <h1 style="font-size:28px">Heading 1</h1>
+      <p>28px · Bold</p>
+    </div>
+
+    <div class="type-sample">
+      <h2 style="font-size:22px">Heading 2</h2>
+      <p>22px · Semibold</p>
+    </div>
+
+    <div class="type-sample">
+      <h3 style="font-size:16px">Heading 3</h3>
+      <p>16px · Semibold</p>
+    </div>
+
+    <div class="type-sample">
+      <p style="font-size:14px;color:var(--text)">
+        Body text example for regular content.
+      </p>
+      <p>14px · Regular</p>
+    </div>
+
+    <div class="type-sample">
+      <p style="font-size:12px">Caption text example</p>
+      <p>12px · Regular</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPACING -->
+
+<section class="section">
+  <h2>03. Spacing System</h2>
+  <p class="description">A consistent 4px-based spacing scale.</p>
+
+  <div class="demo-box">
+
+    <div class="spacing-item">
+      <span>4px</span>
+      <div class="spacing-bar" style="width:4px"></div>
+    </div>
+
+    <div class="spacing-item">
+      <span>8px</span>
+      <div class="spacing-bar" style="width:8px"></div>
+    </div>
+
+    <div class="spacing-item">
+      <span>12px</span>
+      <div class="spacing-bar" style="width:12px"></div>
+    </div>
+
+    <div class="spacing-item">
+      <span>16px</span>
+      <div class="spacing-bar" style="width:16px"></div>
+    </div>
+
+    <div class="spacing-item">
+      <span>24px</span>
+      <div class="spacing-bar" style="width:24px"></div>
+    </div>
+
+    <div class="spacing-item">
+      <span>32px</span>
+      <div class="spacing-bar" style="width:32px"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+
+<section class="section">
+  <h2>04. Core Components</h2>
+  <p class="description">Eight reusable building blocks.</p>
+
+  <div class="component-grid">
+
+    <!-- 1 BUTTON -->
+
+    <div class="component">
+      <h3>01. Buttons</h3>
+
+      <div class="demo-buttons">
+        <button class="btn">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+      </div>
+    </div>
+
+    <!-- 2 INPUT -->
+
+    <div class="component">
+      <h3>02. Input Field</h3>
+
+      <input
+        class="input"
+        type="text"
+        placeholder="Enter client name"
+      >
+    </div>
+
+    <!-- 3 TABLE ROW -->
+
+    <div class="component">
+      <h3>03. Table Row</h3>
+
+      <div class="demo-table-row">
+        <strong>Website Design</strong>
+        <span class="status status-green">Active</span>
+      </div>
+
+      <div class="demo-table-row">
+        <span>Brand Identity</span>
+        <span style="color:var(--muted)">Completed</span>
+      </div>
+    </div>
+
+    <!-- 4 STATUS TAG -->
+
+    <div class="component">
+      <h3>04. Status Tags</h3>
+
+      <div class="demo-buttons">
+        <span class="status status-green">Completed</span>
+        <span class="status status-orange">Pending</span>
+        <span class="status status-red">Blocked</span>
+        <span class="status status-purple">Active</span>
+      </div>
+    </div>
+
+    <!-- 5 CARD -->
+
+    <div class="component">
+      <h3>05. Card</h3>
+
+      <div class="card">
+        <p>Active Projects</p>
+        <h2 style="margin-top:8px">12 Projects</h2>
+        <span class="status status-green">On track</span>
+      </div>
+    </div>
+
+    <!-- 6 TABS -->
+
+    <div class="component">
+      <h3>06. Tabs</h3>
+
+      <div class="demo-tabs">
+        <button class="demo-tab active">Overview</button>
+        <button class="demo-tab">Activity</button>
+        <button class="demo-tab">Files</button>
+      </div>
+    </div>
+
+    <!-- 7 EMPTY STATE -->
+
+    <div class="component">
+      <h3>07. Empty State</h3>
+
+      <div class="empty-state">
+        <div class="empty-icon">▦</div>
+        <strong>No projects yet</strong>
+        <p>Start by creating your first project.</p>
+        <button class="btn">Create Project</button>
+      </div>
+    </div>
+
+    <!-- 8 ALERT -->
+
+    <div class="component">
+      <h3>08. Alerts</h3>
+
+      <div class="demo-alert alert-success">
+        ✓ Changes saved successfully.
+      </div>
+
+      <div class="demo-alert alert-warning">
+        ! Payment is pending.
+      </div>
+
+      <div class="demo-alert alert-error">
+        × Project delivery is overdue.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer style="text-align:center;color:var(--muted);font-size:11px;padding:20px">
+  Wyrd Workspace · Design System v1.0
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
