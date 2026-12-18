@@ -5,12 +5,654 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101114">
-  <title>Wyrd Workspace</title>
+  <title>Wyrd Workspace | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      flex-shrink: 0;
+      background: #15161b;
+      border-right: 1px solid var(--border);
+      padding: 25px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      padding: 0 12px;
+      margin-bottom: 38px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      padding: 0 12px;
+      margin: 20px 0 10px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 5px;
+      transition: .2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      width: 23px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: 12px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      gap: 15px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 18px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .welcome {
+      margin-bottom: 28px;
+    }
+
+    .welcome p {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .section-heading {
+      margin: 30px 0 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-heading p {
+      font-size: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 19px;
+      border-radius: var(--radius);
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 17px;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      font-size: 17px;
+    }
+
+    .stat-number {
+      font-size: 27px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 17px;
+      transition: .2s;
+    }
+
+    .tool-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .tool-card .stat-icon {
+      margin-bottom: 15px;
+    }
+
+    .tool-card h3 {
+      margin-bottom: 5px;
+    }
+
+    .tool-card p {
+      font-size: 11px;
+    }
+
+    .attention-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .attention-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .attention-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .attention-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .attention-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .attention-item h3 {
+      margin-bottom: 4px;
+    }
+
+    .attention-item p {
+      font-size: 12px;
+    }
+
+    .activity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .activity-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .activity-row:last-child {
+      border-bottom: 0;
+    }
+
+    .activity-row small {
+      color: var(--muted);
+    }
+
+    .overlay {
+      display: none;
+    }
+
+    @media(max-width: 1050px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media(max-width: 650px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -260px;
+        z-index: 20;
+        transition: left .25s;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.65);
+        z-index: 15;
+      }
+
+      .main {
+        padding: 18px 15px;
+        width: 100%;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .topbar {
+        margin-bottom: 28px;
+      }
+
+      .topbar h2 {
+        font-size: 17px;
+      }
+
+      .welcome h1 {
+        font-size: 24px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 14px;
+      }
+
+      .stat-number {
+        font-size: 23px;
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .attention-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+      }
+
+      .activity-row {
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <h1>Wyrd Workspace</h1>
-  <p>One home for all your work.</p>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">wyrd<span>.</span></div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <a href="index.html" class="nav-link active">
+      <span class="nav-icon">⌂</span> Home
+    </a>
+
+    <div class="nav-label">YOUR TOOLS</div>
+
+    <a href="#projects" class="nav-link">
+      <span class="nav-icon">▦</span> Projects
+    </a>
+
+    <a href="#clients" class="nav-link">
+      <span class="nav-icon">♧</span> Clients
+    </a>
+
+    <a href="#finance" class="nav-link">
+      <span class="nav-icon">₹</span> Finance
+    </a>
+
+    <a href="#hiring" class="nav-link">
+      <span class="nav-icon">♙</span> Hiring
+    </a>
+
+    <a href="#sales" class="nav-link">
+      <span class="nav-icon">↗</span> Sales
+    </a>
+
+    <div class="nav-label">PREFERENCES</div>
+
+    <a href="design-system.html" class="nav-link">
+      <span class="nav-icon">◈</span> Design System
+    </a>
+
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="avatar">P</div>
+        <div>
+          <strong style="font-size:13px">Workspace User</strong>
+          <p style="font-size:11px">Admin account</p>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+        <h2>Overview</h2>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Notifications">♧</button>
+        <div class="avatar">P</div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <h1>Good morning, Prem 👋</h1>
+      <p>Here's what needs your attention today.</p>
+    </section>
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Active Projects</span>
+          <span class="stat-icon">▦</span>
+        </div>
+        <div class="stat-number">12</div>
+        <p class="stat-label">Across 5 clients</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Pending Clients</span>
+          <span class="stat-icon">♧</span>
+        </div>
+        <div class="stat-number">04</div>
+        <p class="stat-label">Awaiting response</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Pending Payments</span>
+          <span class="stat-icon">₹</span>
+        </div>
+        <div class="stat-number">₹48k</div>
+        <p class="stat-label">Payment to collect</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Open Tasks</span>
+          <span class="stat-icon">✓</span>
+        </div>
+        <div class="stat-number">08</div>
+        <p class="stat-label">Needs attention</p>
+      </div>
+
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <h2>Your workspace</h2>
+        <p>Everything you need, in one place.</p>
+      </div>
+      <span class="status status-purple">5 Apps</span>
+    </div>
+
+    <section class="tools-grid">
+
+      <a href="#projects" class="tool-card" id="projects">
+        <div class="stat-icon">▦</div>
+        <h3>Projects</h3>
+        <p>12 active projects</p>
+      </a>
+
+      <a href="#clients" class="tool-card" id="clients">
+        <div class="stat-icon">♧</div>
+        <h3>Clients</h3>
+        <p>05 total clients</p>
+      </a>
+
+      <a href="#finance" class="tool-card" id="finance">
+        <div class="stat-icon">₹</div>
+        <h3>Finance</h3>
+        <p>Track payments</p>
+      </a>
+
+      <a href="#hiring" class="tool-card" id="hiring">
+        <div class="stat-icon">♙</div>
+        <h3>Hiring</h3>
+        <p>03 open positions</p>
+      </a>
+
+      <a href="#sales" class="tool-card" id="sales">
+        <div class="stat-icon">↗</div>
+        <h3>Sales</h3>
+        <p>Track opportunities</p>
+      </a>
+
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <h2>Needs your attention</h2>
+        <p>Know who needs to take the next step.</p>
+      </div>
+    </div>
+
+    <section class="attention-grid">
+
+      <div class="attention-card">
+        <div class="flex-between">
+          <h3>Waiting on client</h3>
+          <span class="status status-orange">02 Items</span>
+        </div>
+
+        <div class="attention-item">
+          <span class="attention-dot"></span>
+          <div>
+            <h3>Website design approval</h3>
+            <p>Acme Studio · Awaiting feedback</p>
+            <span class="status status-orange">Client action</span>
+          </div>
+        </div>
+
+        <div class="attention-item">
+          <span class="attention-dot"></span>
+          <div>
+            <h3>Invoice confirmation</h3>
+            <p>Nova Creative · Payment confirmation</p>
+            <span class="status status-orange">Client action</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="attention-card">
+        <div class="flex-between">
+          <h3>Waiting on us</h3>
+          <span class="status status-red">02 Items</span>
+        </div>
+
+        <div class="attention-item">
+          <span class="attention-dot" style="background:var(--red)"></span>
+          <div>
+            <h3>Complete landing page</h3>
+            <p>Acme Studio · Delivery overdue</p>
+            <span class="status status-red">Our action</span>
+          </div>
+        </div>
+
+        <div class="attention-item">
+          <span class="attention-dot" style="background:var(--red)"></span>
+          <div>
+            <h3>Send project proposal</h3>
+            <p>Bright Labs · Proposal pending</p>
+            <span class="status status-red">Our action</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <h2>Recent activity</h2>
+        <p>Latest workspace updates.</p>
+      </div>
+    </div>
+
+    <section class="activity-card">
+
+      <div class="activity-row">
+        <span>Website design approval requested</span>
+        <small>Acme Studio · Today</small>
+      </div>
+
+      <div class="activity-row">
+        <span>New candidate added</span>
+        <small>Hiring · Today</small>
+      </div>
+
+      <div class="activity-row">
+        <span>Invoice payment pending</span>
+        <small>Finance · Yesterday</small>
+      </div>
+
+      <div class="activity-row">
+        <span>New sales opportunity created</span>
+        <small>Sales · Yesterday</small>
+      </div>
+
+    </section>
+
+    <p style="text-align:center;margin-top:35px;font-size:11px">
+      Wyrd Workspace · One home for all your work.
+    </p>
+
+  </main>
+
+</div>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+  }
+
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+      document.querySelectorAll(".nav-link").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      link.classList.add("active");
+
+      if (window.innerWidth <= 650) {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("overlay").classList.remove("show");
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
