@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>Client Overview | Wyrd Workspace</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+* { box-sizing:border-box; }
+
+body { margin:0; }
+
+.page {
+  max-width:1250px;
+  margin:auto;
+  padding:24px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:28px;
+}
+
+.back {
+  color:var(--primary);
+  font-size:14px;
+}
+
+.client-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:18px;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.client-avatar {
+  width:58px;
+  height:58px;
+  border-radius:15px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  font-weight:bold;
+}
+
+.client-header h1 {
+  font-size:24px;
+  margin-bottom:4px;
+}
+
+.client-header p {
+  font-size:13px;
+}
+
+.message {
+  background:var(--primary-soft);
+  border:1px solid #49406c;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.message-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.message-label {
+  color:var(--primary);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.message-text {
+  color:var(--text);
+  font-size:15px;
+  line-height:1.7;
+}
+
+.message-meta {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:12px;
+}
+
+.section-title {
+  font-size:18px;
+  margin:25px 0 13px;
+}
+
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.info-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:13px;
+}
+
+.info-card p {
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.info-card strong {
+  font-size:22px;
+}
+
+.content-grid {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:19px;
+  min-width:0;
+}
+
+.panel h2 {
+  font-size:16px;
+  margin-bottom:15px;
+}
+
+.item {
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.item:last-child {
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+.item-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.item h3 {
+  font-size:13px;
+}
+
+.item p {
+  font-size:12px;
+  margin-top:5px;
+}
+
+.small-tag {
+  font-size:10px;
+  padding:5px 8px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+
+.pending {
+  background:var(--orange-soft);
+  color:var(--orange);
+}
+
+.complete {
+  background:var(--green-soft);
+  color:var(--green);
+}
+
+.alert {
+  background:var(--red-soft);
+  color:var(--red);
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.contact-box {
+  background:var(--surface-2);
+  border-radius:10px;
+  padding:13px;
+}
+
+.contact-box p {
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.contact-box strong {
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.meeting-note {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin-top:18px;
+}
+
+.meeting-note p {
+  font-size:13px;
+  line-height:1.7;
+}
+
+@media(max-width:750px) {
+  .page { padding:16px; }
+
+  .info-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .content-grid {
+    grid-template-columns:1fr;
+  }
+
+  .client-header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:420px) {
+  .client-header h1 { font-size:21px; }
+  .message { padding:15px; }
+  .message-text { font-size:13px; }
+  .info-card { padding:13px; }
+  .info-card strong { font-size:19px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <header class="topbar">
+    <a href="index.html" class="back">← Back to Home</a>
+    <span class="status status-purple">Client Workspace</span>
+  </header>
+
+  <!-- CLIENT PROFILE -->
+
+  <section class="client-header">
+    <div class="profile">
+      <div class="client-avatar">AS</div>
+      <div>
+        <h1>Acme Studio</h1>
+        <p>Premium Creative Agency · Client since January 2026</p>
+        <span class="status status-green">Active Client</span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="window.print()">
+      Print Summary
+    </button>
+  </section>
+
+  <!-- LAST CLIENT MESSAGE: ABOVE THE FOLD -->
+
+  <section class="message">
+    <div class="message-top">
+      <span class="message-label">✉ LAST MESSAGE FROM CLIENT</span>
+      <span class="status status-orange">Needs response</span>
+    </div>
+
+    <div class="message-text">
+      "Hi team, we have reviewed the homepage design.
+      The overall direction looks good. Please make a few
+      adjustments to the hero section and share the updated
+      version before our next meeting."
+    </div>
+
+    <div class="message-meta">
+      From: Sarah Johnson · Yesterday, 4:35 PM
+    </div>
+  </section>
+
+  <!-- QUICK OVERVIEW -->
+
+  <h2 class="section-title">Client at a glance</h2>
+
+  <section class="info-grid">
+
+    <div class="info-card">
+      <p>Active Projects</p>
+      <strong>03</strong>
+    </div>
+
+    <div class="info-card">
+      <p>Pending Payments</p>
+      <strong>₹25K</strong>
+    </div>
+
+    <div class="info-card">
+      <p>Open Sales Deals</p>
+      <strong>02</strong>
+    </div>
+
+    <div class="info-card">
+      <p>Team Members</p>
+      <strong>04</strong>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS AND FINANCE -->
+
+  <section class="content-grid">
+
+    <div class="panel">
+      <h2>▦ Projects</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Website Redesign</h3>
+          <span class="small-tag pending">In Review</span>
+        </div>
+        <p>Progress: 80% · Due: 22 Dec 2026</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Brand Identity</h3>
+          <span class="small-tag complete">Completed</span>
+        </div>
+        <p>Progress: 100% · Delivered</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Landing Page</h3>
+          <span class="small-tag alert">Delayed</span>
+        </div>
+        <p>Progress: 55% · Needs attention</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>₹ Finance</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Invoice #INV-101</h3>
+          <span class="small-tag pending">Unpaid</span>
+        </div>
+        <p>₹25,000 · Due 20 Dec 2026</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Invoice #INV-098</h3>
+          <span class="small-tag complete">Paid</span>
+        </div>
+        <p>₹15,000 · Paid 10 Dec 2026</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SALES AND HIRING -->
+
+  <section class="content-grid">
+
+    <div class="panel">
+      <h2>↗ Sales</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Website Maintenance</h3>
+          <span class="small-tag pending">Proposal Sent</span>
+        </div>
+        <p>Opportunity value: ₹30,000</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>SEO Package</h3>
+          <span class="small-tag complete">Negotiation</span>
+        </div>
+        <p>Opportunity value: ₹20,000</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>♙ Hiring</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>UI Designer</h3>
+          <span class="small-tag pending">Interview</span>
+        </div>
+        <p>2 candidates shortlisted</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>Frontend Developer</h3>
+          <span class="small-tag complete">Position Filled</span>
+        </div>
+        <p>Candidate selected</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- NEXT ACTIONS -->
+
+  <h2 class="section-title">Who needs to act next?</h2>
+
+  <section class="content-grid">
+
+    <div class="panel">
+      <h2>Waiting on Client</h2>
+
+      <div class="item">
+        <h3>Homepage design approval</h3>
+        <p>Client needs to confirm the revised design.</p>
+        <span class="small-tag pending">Client action</span>
+      </div>
+
+      <div class="item">
+        <h3>Invoice payment</h3>
+        <p>Awaiting payment of ₹25,000.</p>
+        <span class="small-tag pending">Client action</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Waiting on Us</h2>
+
+      <div class="item">
+        <h3>Update hero section</h3>
+        <p>Team needs to revise the homepage design.</p>
+        <span class="small-tag alert">Our action</span>
+      </div>
+
+      <div class="item">
+        <h3>Send updated proposal</h3>
+        <p>Sales team needs to share the proposal.</p>
+        <span class="small-tag alert">Our action</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MEETING NOTES -->
+
+  <section class="meeting-note">
+    <h2 style="font-size:16px;margin-bottom:10px">
+      Meeting preparation
+    </h2>
+
+    <p>
+      <strong>Suggested agenda:</strong><br>
+      1. Discuss homepage design feedback.<br>
+      2. Confirm the landing page delivery timeline.<br>
+      3. Follow up on outstanding invoice.<br>
+      4. Discuss the website maintenance proposal.
+    </p>
+  </section>
+
+  <p style="text-align:center;font-size:11px;margin-top:30px">
+    Wyrd Workspace · Client Overview
+  </p>
+
+</main>
+
+</body>
+</html>
