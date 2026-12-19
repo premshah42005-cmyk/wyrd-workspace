@@ -657,6 +657,20 @@ style="background:#22232b;color:#f5f5f7;border:1px solid #30313a;padding:10px;bo
       }
     });
   });
+function changeRole(role) {
+  const allowedModules = role === "editor"
+    ? ["projects", "clients"]
+    : ["projects", "clients", "finance", "hiring", "sales"];
+
+  document.querySelectorAll("[data-module]").forEach(item => {
+    if (allowedModules.includes(item.dataset.module)) {
+      item.style.display = "";
+    } else {
+      item.style.display = "none";
+    }
+  });
+}
+  
 </script>
 
 </body>
